@@ -15,11 +15,31 @@ Uma biblioteca .NET 8 para geração e manipulação de arquivos PDF a partir de
 ## Como Usar
 
 ```c#
-var textoPDF1 = @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+using TeleConvertePdf.Interfaces;
+using TeleConvertePdf.Models;
+using TeleConvertePdf.Services;
+
+var pageSettings = new PageSettings();
+ITextProcessor textProcessor = new TextProcessor(pageSettings);
+IPdfWriter pdfWriter = new PdfWriter();
+IPdfExtractor pdfExtractor = new SimplePdfExtractor();
+IPdfGenerator pdfGenerator = new PdfGenerator(textProcessor, pdfWriter, pageSettings);
+IPdfMerger pdfMerger = new PdfMerger(pdfExtractor, pdfGenerator);
+IPdfService pdfService = new PdfService(pdfGenerator, pdfMerger);
+
+var textoPDF1 = @"Teste usando a biblioteca iTTeleConvertePdfext7 para gerar PDFs em C#. 
 Vestibulum nulla quam, imperdiet nec ornare at, euismod vitae ligula. Mauris hendrerit ex ipsum, consequat vehicula leo fringilla at. Fusce mattis orci in arcu efficitur laoreet. Morbi turpis diam, rutrum et nibh eu, varius ultricies risus. Vivamus at sollicitudin ligula, in tincidunt nibh. Donec luctus tellus sed lacus varius, ac sagittis eros convallis. In augue quam, consectetur nec magna a, malesuada suscipit libero. Mauris ut lectus cursus, fringilla nibh at, molestie lorem.";
 
-var textoPDF2 = "Segundo texto";
+var textoPDF2 = "Texto 2";
 
+// Criação local dos PDFs
+await pdfService.CreatePdfAsync("documento1.pdf", textoPDF1);
+await pdfService.CreatePdfAsync("documento2.pdf", textoPDF2);
+
+// Combinação dos PDFs criados
+await pdfService.MergePdfsAsync(new[] { "documento1.pdf", "documento2.pdf" }, "documento_combinado.pdf");
+
+// Exemplo usando método que retorna stream
 using var pdfStream = await pdfService.CreatePdfStreamAsync(textoPDF1);
 
 // Salvando o stream em arquivo para demonstração
@@ -44,12 +64,16 @@ using (var fileStream = new FileStream("documento_streams_combinado.pdf", FileMo
     await mergedStream.CopyToAsync(fileStream);
 }
 
+// Versão alternativa: combinar streams e salvar diretamente em arquivo
+Console.WriteLine("\n=== Combinando Streams e salvando diretamente ===");
 stream1.Position = 0; // Resetar posições dos streams
 stream2.Position = 0;
 stream3.Position = 0;
 
+await pdfService.MergePdfStreamsAsync(streams, "documento_streams_direto.pdf");
+
 // Cleanup
 stream1.Dispose();
 stream2.Dispose();
-stream3.Dispose()
+stream3.Dispose();
 ```
