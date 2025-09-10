@@ -15,9 +15,9 @@
 
 	<PackageLicenseExpression>MIT</PackageLicenseExpression>
 
-	<RepositoryUrl>https://github.com/seuusuario/minhalib</RepositoryUrl>
+	<RepositoryUrl>https://github.com/muquiutti/TeleConvertPdf</RepositoryUrl>
 	<RepositoryType>git</RepositoryType>
-	<PackageProjectUrl>https://github.com/seuusuario/minhalib</PackageProjectUrl>
+	<PackageProjectUrl>https://github.com/muquiutti/TeleConvertPdf</PackageProjectUrl>
   </PropertyGroup>
 
 </Project>
