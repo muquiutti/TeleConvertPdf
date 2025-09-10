@@ -11,4 +11,45 @@ Uma biblioteca .NET 8 para geração e manipulação de arquivos PDF a partir de
 ## 📋 Requisitos
 
 - .NET 8.0 ou superior
-- Windows, Linux ou macOS
+
+## Como Usar
+
+```c#
+var textoPDF1 = @"Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+Vestibulum nulla quam, imperdiet nec ornare at, euismod vitae ligula. Mauris hendrerit ex ipsum, consequat vehicula leo fringilla at. Fusce mattis orci in arcu efficitur laoreet. Morbi turpis diam, rutrum et nibh eu, varius ultricies risus. Vivamus at sollicitudin ligula, in tincidunt nibh. Donec luctus tellus sed lacus varius, ac sagittis eros convallis. In augue quam, consectetur nec magna a, malesuada suscipit libero. Mauris ut lectus cursus, fringilla nibh at, molestie lorem.";
+
+var textoPDF2 = "Segundo texto";
+
+using var pdfStream = await pdfService.CreatePdfStreamAsync(textoPDF1);
+
+// Salvando o stream em arquivo para demonstração
+using (var fileStream = new FileStream("documento_stream.pdf", FileMode.Create))
+{
+    await pdfStream.CopyToAsync(fileStream);
+}
+
+// Criar streams de PDFs individuais
+var stream1 = await pdfService.CreatePdfStreamAsync(textoPDF1);
+var stream2 = await pdfService.CreatePdfStreamAsync(textoPDF2);
+var stream3 = await pdfService.CreatePdfStreamAsync("Terceiro");
+
+var streams = new List<Stream> { stream1, stream2, stream3 };
+
+// Combinar streams em um único PDF
+using var mergedStream = await pdfService.MergePdfStreamsAsync(streams);
+
+// Salvar o resultado
+using (var fileStream = new FileStream("documento_streams_combinado.pdf", FileMode.Create))
+{
+    await mergedStream.CopyToAsync(fileStream);
+}
+
+stream1.Position = 0; // Resetar posições dos streams
+stream2.Position = 0;
+stream3.Position = 0;
+
+// Cleanup
+stream1.Dispose();
+stream2.Dispose();
+stream3.Dispose()
+```
