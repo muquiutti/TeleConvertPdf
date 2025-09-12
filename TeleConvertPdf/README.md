@@ -78,3 +78,5 @@ stream2.Dispose();
 stream3.Dispose();
 
 ```
+
+[![NuGet](https://img.shields.io/nuget/v/TelePdf.svg)](https://www.nuget.org/packages/TelePdf/)
