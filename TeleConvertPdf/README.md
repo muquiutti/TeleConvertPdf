@@ -2,6 +2,8 @@
 
 Uma biblioteca .NET 8 para geração e manipulação de arquivos PDF a partir de uma string. 
 
+[![NuGet](https://img.shields.io/nuget/v/TelePdf.svg)](https://www.nuget.org/packages/TelePdf/)
+
 ## 🚀 Características
 
 - **Geração de PDFs**: Criação de documentos PDF a partir de texto
@@ -27,10 +29,14 @@ IPdfGenerator pdfGenerator = new PdfGenerator(textProcessor, pdfWriter, pageSett
 IPdfMerger pdfMerger = new PdfMerger(pdfExtractor, pdfGenerator);
 IPdfService pdfService = new PdfService(pdfGenerator, pdfMerger);
 
-var textoPDF1 = @"Teste usando a biblioteca iTTeleConvertePdfext7 para gerar PDFs em C#. 
-Vestibulum nulla quam, imperdiet nec ornare at, euismod vitae ligula. Mauris hendrerit ex ipsum, consequat vehicula leo fringilla at. Fusce mattis orci in arcu efficitur laoreet. Morbi turpis diam, rutrum et nibh eu, varius ultricies risus. Vivamus at sollicitudin ligula, in tincidunt nibh. Donec luctus tellus sed lacus varius, ac sagittis eros convallis. In augue quam, consectetur nec magna a, malesuada suscipit libero. Mauris ut lectus cursus, fringilla nibh at, molestie lorem.";
+var textoPDF1 = @"São Paulo - a 'Era Telê'
+No São Paulo viveu os melhores anos da sua carreira como treinador, conquistando muitos títulos pelo clube.
 
-var textoPDF2 = "Texto 2";
+Encontrou um time que três meses antes tinha tido um desempenho pífio no Campeonato Paulista, com seu principal jogador - Raí, no banco.[25]";
+
+var textoPDF2 = @"Foi campeão continental pela primeira vez na Copa Libertadores da América de 1992 — ao vencer o time argentino Newell's Old Boys, na disputa de pênaltis — realizada no Estádio do Morumbi. Telê armou o São Paulo em um esquema 4-2-2-2, com alta posse de bola, e que, comandado em campo por Raí, conquistaria o mundo.[27]
+
+Em dezembro venceu o Palmeiras no primeiro jogo da final do Campeonato Paulista, viajou para o Japão, onde conquistou o título mundial de clubes de 1992, ao vencer o time do Barcelona de virada por 2–1 — com Stoichkov abrindo o placar para o Barcelona e Raí empatando o jogo e também marcando o gol do título mundial. Voltou para o Brasil e venceu também o segundo jogo da final do Paulistão, conquistando o bicampeonato consecutivo do Campeonato Paulista. Antes de acabar o ano de 1992, Telê foi premiado como o 'Melhor técnico da América do Sul de 1992'";
 
 // Criação local dos PDFs
 await pdfService.CreatePdfAsync("documento1.pdf", textoPDF1);
@@ -76,7 +82,4 @@ await pdfService.MergePdfStreamsAsync(streams, "documento_streams_direto.pdf");
 stream1.Dispose();
 stream2.Dispose();
 stream3.Dispose();
-
 ```
-
-[![NuGet](https://img.shields.io/nuget/v/TelePdf.svg)](https://www.nuget.org/packages/TelePdf/)
