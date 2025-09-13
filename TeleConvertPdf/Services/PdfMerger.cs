@@ -22,7 +22,7 @@ public class PdfMerger : IPdfMerger
         {
             var content = await _extractor.ExtractTextAsync(file);
             allContent.AppendLine(content);
-            allContent.AppendLine("\n--- NOVO DOCUMENTO ---\n");
+            allContent.AppendLine("\n");
         }
 
         await _generator.CreatePdfAsync(outputFile, allContent.ToString());
@@ -49,7 +49,7 @@ public class PdfMerger : IPdfMerger
             
             var content = await _extractor.ExtractTextFromStreamAsync(stream);
             allContent.AppendLine(content);
-            allContent.AppendLine("\n--- NOVO DOCUMENTO ---\n");
+            allContent.AppendLine("\n");
         }
 
         return await _generator.GeneratePdfStreamAsync(allContent.ToString());
